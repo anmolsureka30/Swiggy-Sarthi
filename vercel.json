@@ -1,6 +1,5 @@
 {
   "version": 2,
-  "name": "sarthi-swiggy-demo",
   "buildCommand": null,
   "outputDirectory": ".",
   "cleanUrls": true,

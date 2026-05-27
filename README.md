@@ -2,12 +2,10 @@
 
 Voice-first prototype for delivery partners: onboarding, crisis co-pilot, and morning coaching. **Sarvam AI** powers text-to-speech (Sarthi) and speech-to-text (partner mic). No LLM — all flows are scripted for a reliable hackathon demo.
 
-**Live demo (use this link):** [https://sarthi-swiggy-demo.vercel.app](https://sarthi-swiggy-demo.vercel.app)
+**Live demo:** [https://swiggy-sarthi.vercel.app](https://swiggy-sarthi.vercel.app)
 
-**Backup URL:** [https://sarthi-swiggy-demo-anmolsureka006-4937s-projects.vercel.app](https://sarthi-swiggy-demo-anmolsureka006-4937s-projects.vercel.app)
-
-> Do **not** use `swiggy-sarthi.vercel.app` — that hostname had a broken SSL/alias binding.  
-> **Public access:** Keep Vercel SSO off: `npx vercel project protection disable sarthi-swiggy-demo --sso`
+> **Public access:** Keep Vercel SSO off: `npx vercel project protection disable sarthi-swiggy-demo --sso`  
+> Do not use `sarthi-swiggy-demo.vercel.app` (broken TLS on some networks).
 
 **Repository:** [github.com/anmolsureka30/Swiggy-Sarthi](https://github.com/anmolsureka30/Swiggy-Sarthi)
 
@@ -42,7 +40,7 @@ Set `SARVAM_API_KEY` in the Vercel dashboard under Project → Settings → Envi
 
 1. Import this repo in [Vercel](https://vercel.com) → **Add New Project** → select `anmolsureka30/Swiggy-Sarthi`.
 2. Add environment variable `SARVAM_API_KEY` (Production, Preview, Development).
-3. Deploy. Pushes to `main` will auto-deploy; production URL can stay `swiggy-sarthi.vercel.app` if you assign the same project/domain.
+3. Deploy. Production URL: `https://sarthi-swiggy-demo.vercel.app`
 
 `.env` is gitignored — copy `.env.example` locally only.
 
