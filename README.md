@@ -4,6 +4,9 @@ Voice-first prototype for delivery partners: onboarding, crisis co-pilot, and mo
 
 **Live demo:** [https://swiggy-sarthi.vercel.app](https://swiggy-sarthi.vercel.app)
 
+> **Public access:** Production must **not** use Vercel SSO / Deployment Protection (otherwise visitors see login or SSL errors). If the link breaks after changing Vercel settings, run:  
+> `npx vercel project protection disable swiggy-sarthi --sso`
+
 **Repository:** [github.com/anmolsureka30/Swiggy-Sarthi](https://github.com/anmolsureka30/Swiggy-Sarthi)
 
 ## Demo flows
