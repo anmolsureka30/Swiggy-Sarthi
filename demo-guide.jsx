@@ -39,22 +39,6 @@ const GUIDE_STEPS = {
   },
 };
 
-/** Subtle banner so first-time viewers know this is a guided demo */
-function DemoJourneyBanner({ visible }) {
-  if (!visible) return null;
-  return (
-    <div className="fixed top-3 left-1/2 -translate-x-1/2 z-[185] pointer-events-none px-4 w-full max-w-[420px]">
-      <div className="pointer-events-auto bg-ink-900/92 text-white rounded-full px-4 py-2 shadow-lift flex items-center gap-2.5 border border-white/10">
-        <SarthiOrb size={24}/>
-        <div className="flex-1 min-w-0 leading-tight">
-          <div className="text-[11px] font-bold text-orange-300 uppercase tracking-wider">Guided platform demo</div>
-          <div className="text-[12px] text-white/90 truncate">Hum aapko demo journey mein guide karenge</div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function guideCardPosition(placement) {
   const base = 'fixed z-[210] pointer-events-none px-4 max-w-[340px] fade-in';
   switch (placement) {
@@ -78,14 +62,14 @@ function DemoCoachLayer({ screen, show, onDismiss, onCta }) {
   if (!cfg?.title) return null;
 
   return (
-    <div className="fixed inset-0 z-[200]">
+    <div className="fixed inset-0 z-[200] pointer-events-none">
       <div
-        className={`absolute inset-0 ${screen === 'SPLASH' ? 'bg-ink-900/25' : 'bg-ink-900/55 backdrop-blur-[3px]'}`}
+        className="absolute inset-0 bg-ink-900/18 pointer-events-auto"
         onClick={(e) => e.target === e.currentTarget && onDismiss?.()}
         aria-hidden="true"
       />
       <div className={guideCardPosition(cfg.placement)}>
-        <div className="bg-white rounded-2xl p-4 shadow-lift border border-orange-200 pointer-events-auto">
+        <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-lift border border-orange-200 pointer-events-auto">
           <div className="flex items-center gap-2 mb-2">
             <SarthiOrb size={28}/>
             <span className="text-[11px] font-bold text-sw-orange uppercase tracking-wider">Sarthi guide</span>
@@ -241,7 +225,6 @@ function AgentActionTimeline({ actions, visibleCount }) {
 Object.assign(window, {
   GUIDE_STEPS,
   DemoCoachLayer,
-  DemoJourneyBanner,
   SarthiVoicePanel,
   B2SpeakPrompt,
   AgentActionTimeline,

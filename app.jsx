@@ -376,7 +376,6 @@ function App() {
         {isFlowScreen && <DemoNavigator screen={screen} goto={goto}/>}
       </AppLayout>
 
-      <DemoJourneyBanner visible={(isFlowScreen || screen === 'SPLASH') && (screen !== 'SPLASH' || splashIntroDone)}/>
       <SarthiVoicePanel phase={voicePhase}/>
       {activeGuideScreen && (
         <DemoCoachLayer

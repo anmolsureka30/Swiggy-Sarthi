@@ -15,11 +15,13 @@ function ScreenSplash({ onStart, onIntroComplete }) {
 
   return (
     <div className="screen-in absolute inset-0 flex flex-col bg-[#FC8019] overflow-hidden">
-      <img
-        src="splash-swiggy.png"
-        alt="Swiggy Delivery Partner"
-        className={`absolute inset-0 w-full h-full object-cover splash-hero ${phase === 'intro' ? 'splash-hero-intro' : 'splash-hero-ready'}`}
-      />
+      <div className="absolute inset-0 flex items-center justify-center px-10 pt-8 pb-32">
+        <img
+          src="swiggy-partner.png"
+          alt="Swiggy Partner"
+          className={`w-full max-w-[280px] object-contain splash-hero ${phase === 'intro' ? 'splash-hero-intro' : 'splash-hero-ready'}`}
+        />
+      </div>
 
       <div
         className={`absolute inset-x-0 bottom-0 p-6 pb-10 bg-gradient-to-t from-black/55 via-black/25 to-transparent z-10 transition-opacity duration-700
