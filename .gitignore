@@ -1,0 +1,15 @@
+# Secrets — never commit
+.env
+.env.local
+.env.*
+!.env.example
+
+# Vercel local link (recreated via `vercel link`)
+.vercel
+
+# Dependencies
+node_modules
+
+# OS / duplicates
+.DS_Store
+swiggy sarthi.png

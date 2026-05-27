@@ -1,0 +1,10 @@
+{
+  "name": "sarthi-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sarthi voice-first delivery partner co-pilot demo",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  }
+}

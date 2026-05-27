@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sarthi — AI co-pilot for delivery partners</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          deva: ["'Noto Sans Devanagari'", 'Inter', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          sw: {
+            orange: '#FC8019',
+            'orange-dark': '#E8731A',
+            cream: '#FFF4EC',
+          },
+          pace: {
+            50:  '#FFF4EC',
+            100: '#FFEDD5',
+            200: '#FED7AA',
+            500: '#FC8019',
+            600: '#E8731A',
+            700: '#C2410C',
+            900: '#7C2D12',
+          },
+          sarthi: {
+            50:  '#FFF4EC',
+            100: '#FFEDD5',
+            200: '#FED7AA',
+            from: '#FF8A3D',
+            to:   '#FC8019',
+            deep: '#E8731A',
+          },
+          ink: {
+            900: '#0F172A',
+            700: '#334155',
+            500: '#64748B',
+            300: '#CBD5E1',
+            200: '#E2E8F0',
+            100: '#F1F5F9',
+            50:  '#F8FAFC',
+          },
+          surface: '#FAFAF9',
+        },
+        boxShadow: {
+          'card':  '0 1px 2px rgba(15,23,42,0.04), 0 1px 3px rgba(15,23,42,0.06)',
+          'lift':  '0 10px 30px -10px rgba(15,23,42,0.18), 0 4px 12px -4px rgba(15,23,42,0.08)',
+          'orb':   '0 12px 32px -8px rgba(252,128,25,0.45), 0 6px 16px -6px rgba(255,138,61,0.35)',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html, body, #root { height: 100%; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #F1F5F9;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  /* Devanagari helper — apply via .deva */
+  .deva { font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif; }
+
+  /* ---------- Sarthi orb glow ---------- */
+  @keyframes orbPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(252,128,25,0.55), 0 0 0 0 rgba(255,138,61,0.35); }
+    70%  { box-shadow: 0 0 0 18px rgba(252,128,25,0.0),  0 0 0 28px rgba(255,138,61,0.0); }
+    100% { box-shadow: 0 0 0 0 rgba(252,128,25,0.0),  0 0 0 0 rgba(255,138,61,0.0); }
+  }
+  .orb-pulse { animation: orbPulse 2.2s ease-out infinite; }
+
+  @keyframes orbPulseLg {
+    0%   { box-shadow: 0 0 0 0 rgba(252,128,25,0.55), 0 0 0 0 rgba(255,138,61,0.40); }
+    70%  { box-shadow: 0 0 0 38px rgba(252,128,25,0.0),  0 0 0 60px rgba(255,138,61,0.0); }
+    100% { box-shadow: 0 0 0 0 rgba(252,128,25,0.0),  0 0 0 0 rgba(255,138,61,0.0); }
+  }
+  .orb-pulse-lg { animation: orbPulseLg 1.8s ease-out infinite; }
+
+  @keyframes orbDrift {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+  .orb-grad {
+    background-image: linear-gradient(135deg, #FF8A3D 0%, #FC8019 50%, #E8731A 100%);
+    background-size: 200% 200%;
+    animation: orbDrift 6s ease-in-out infinite;
+  }
+
+  /* ---------- Listening waveform ---------- */
+  @keyframes barWave {
+    0%, 100% { transform: scaleY(0.3); }
+    50%      { transform: scaleY(1);   }
+  }
+  .wave-bar {
+    transform-origin: center;
+    animation: barWave 0.9s ease-in-out infinite;
+  }
+
+  /* ---------- Tiny "speaking" indicator (3 dots wave) ---------- */
+  @keyframes speakDot {
+    0%, 80%, 100% { transform: scaleY(0.4); opacity: 0.5; }
+    40%           { transform: scaleY(1);   opacity: 1; }
+  }
+  .speak-dot { animation: speakDot 1s ease-in-out infinite; transform-origin: center; }
+
+  /* ---------- Card slide-up (B3, C2) ---------- */
+  @keyframes sheetIn {
+    0%   { transform: translateY(100%) scale(0.96); opacity: 0; }
+    60%  { opacity: 1; }
+    100% { transform: translateY(0) scale(1);       opacity: 1; }
+  }
+  .sheet-in { animation: sheetIn 520ms cubic-bezier(.22,1.2,.36,1) both; }
+
+  @keyframes sheetOut {
+    0%   { transform: translateY(0) scale(1);       opacity: 1; }
+    100% { transform: translateY(100%) scale(0.98); opacity: 0; }
+  }
+  .sheet-out { animation: sheetOut 240ms ease-in both; }
+
+  @keyframes backdropIn {
+    0% { opacity: 0; backdrop-filter: blur(0); }
+    100% { opacity: 1; backdrop-filter: blur(8px); }
+  }
+  .backdrop-in { animation: backdropIn 220ms ease-out both; }
+
+  /* ---------- Word reveal ---------- */
+  @keyframes wordIn {
+    0%   { opacity: 0; transform: translateY(6px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .word-in { animation: wordIn 260ms ease-out both; }
+
+  /* ---------- Toast ---------- */
+  @keyframes toastIn {
+    0%   { transform: translate(-50%, -8px); opacity: 0; }
+    100% { transform: translate(-50%, 0);    opacity: 1; }
+  }
+  .toast-in { animation: toastIn 220ms ease-out both; }
+
+  /* ---------- Screen transitions ---------- */
+  @keyframes screenIn {
+    0% { opacity: 0; transform: translateX(8px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+  .screen-in { animation: screenIn 280ms cubic-bezier(.22,.8,.36,1) both; }
+
+  /* ---------- Confetti ---------- */
+  @keyframes confettiFall {
+    0%   { transform: translate3d(var(--cx,0), -20px, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate3d(var(--cx,0), 540px, 0) rotate(720deg); opacity: 0; }
+  }
+  .confetti-piece { animation: confettiFall 1.6s cubic-bezier(.4,.7,.6,1) forwards; }
+
+  /* ---------- Map shimmer (placeholder) ---------- */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .map-shimmer {
+    background: linear-gradient(110deg,
+      #FFF4EC 0%, #FFF4EC 30%,
+      #FFEDD5 50%, #FFF4EC 70%, #FFF4EC 100%);
+    background-size: 200% 100%;
+    animation: shimmer 6s linear infinite;
+  }
+
+  /* ---------- Press scale ---------- */
+  .press { transition: transform 120ms ease, box-shadow 120ms ease; }
+  .press:active { transform: scale(0.97); }
+
+  /* Phone frame scrollbar hide */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+
+  /* Fade for transient elements */
+  @keyframes fadeIn  { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes fadeOut { from { opacity: 1 } to { opacity: 0 } }
+  .fade-in  { animation: fadeIn  220ms ease-out both; }
+  .fade-out { animation: fadeOut 220ms ease-in both; }
+
+  /* Pop for success checks */
+  @keyframes popIn {
+    0%   { transform: scale(0.4); opacity: 0; }
+    70%  { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1);   opacity: 1; }
+  }
+  .pop-in { animation: popIn 360ms cubic-bezier(.22,1.4,.36,1) both; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @keyframes splashHeroIn {
+    0%   { opacity: 0; transform: scale(1.08); }
+    12%  { opacity: 1; }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .splash-hero-intro {
+    animation: splashHeroIn 3s cubic-bezier(.22,.8,.36,1) both;
+  }
+  .splash-hero-ready { opacity: 1; transform: scale(1); }
+
+  @keyframes voicePanelIn {
+    0%   { opacity: 0; transform: translate(-50%, 12px); }
+    100% { opacity: 1; transform: translate(-50%, 0); }
+  }
+  .voice-panel-in { animation: voicePanelIn 280ms cubic-bezier(.22,1.1,.36,1) both; }
+
+  @keyframes voiceBarLoad {
+    0%, 100% { transform: scaleY(0.35); opacity: 0.45; }
+    50%      { transform: scaleY(0.95); opacity: 1; }
+  }
+  .voice-bar-loading {
+    transform-origin: center bottom;
+    animation: voiceBarLoad 0.65s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script src="demo-scripts.js"></script>
+<script src="voice.js"></script>
+<script type="text/babel" src="icons.jsx" data-presets="react"></script>
+<script type="text/babel" src="storyboard-panel.jsx" data-presets="react"></script>
+<script type="text/babel" src="demo-guide.jsx" data-presets="react"></script>
+<script type="text/babel" src="flow-splash.jsx" data-presets="react"></script>
+<script type="text/babel" src="shell.jsx" data-presets="react"></script>
+<script type="text/babel" src="flow-a.jsx" data-presets="react"></script>
+<script type="text/babel" src="flow-b.jsx" data-presets="react"></script>
+<script type="text/babel" src="flow-c.jsx" data-presets="react"></script>
+<script type="text/babel" src="tweaks-panel.jsx" data-presets="react"></script>
+<script type="text/babel" src="app.jsx" data-presets="react"></script>
+</body>
+</html>
