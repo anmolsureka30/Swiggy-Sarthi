@@ -2,10 +2,12 @@
 
 Voice-first prototype for delivery partners: onboarding, crisis co-pilot, and morning coaching. **Sarvam AI** powers text-to-speech (Sarthi) and speech-to-text (partner mic). No LLM — all flows are scripted for a reliable hackathon demo.
 
-**Live demo:** [https://swiggy-sarthi.vercel.app](https://swiggy-sarthi.vercel.app)
+**Live demo (use this link):** [https://sarthi-swiggy-demo.vercel.app](https://sarthi-swiggy-demo.vercel.app)
 
-> **Public access:** Production must **not** use Vercel SSO / Deployment Protection (otherwise visitors see login or SSL errors). If the link breaks after changing Vercel settings, run:  
-> `npx vercel project protection disable swiggy-sarthi --sso`
+**Backup URL:** [https://sarthi-swiggy-demo-anmolsureka006-4937s-projects.vercel.app](https://sarthi-swiggy-demo-anmolsureka006-4937s-projects.vercel.app)
+
+> Do **not** use `swiggy-sarthi.vercel.app` — that hostname had a broken SSL/alias binding.  
+> **Public access:** Keep Vercel SSO off: `npx vercel project protection disable sarthi-swiggy-demo --sso`
 
 **Repository:** [github.com/anmolsureka30/Swiggy-Sarthi](https://github.com/anmolsureka30/Swiggy-Sarthi)
 
